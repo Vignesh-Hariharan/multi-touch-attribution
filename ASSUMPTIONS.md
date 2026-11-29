@@ -54,10 +54,13 @@ and in `src/config.py`.
 1. **Ads don't cause purchases here.** Purchase probability doesn't depend on
    exposure. The models only show how each rule splits credit; they say nothing
    about incrementality.
-2. **Last-touch can't credit paid media.** Every purchase happens in a session, and
-   impressions never land between a session's start and its checkout, so the last
-   touch is always a site visit. In real logs an impression can land mid-session
-   (say, in another tab), and that would give paid media some last-touch credit.
+2. **Last-touch gave paid media nothing in this run.** Every purchase happens in a
+   session, and in the seed-42 data no impression landed between a purchase
+   session's start and its checkout, so the last touch was always a site visit. The
+   generator doesn't prevent it: retargeting serves until the first purchase, so
+   another seed could put an impression inside the purchase session. In real logs
+   that happens more often (say, an ad in another tab), which gives paid media some
+   last-touch credit.
 3. **No paid-click sessions.** In GA4 a clicked ad shows up as a `cpc` session.
    Here clicks never generate traffic, so paid media only ever appears as
    view-through.
