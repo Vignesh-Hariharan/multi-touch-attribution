@@ -5,20 +5,20 @@
     </marker>
     <style>
       .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
-      .panel-title { font-size: 13px; font-weight: 700; fill: #57606a; letter-spacing: 0.06em; }
+      .panel-title { font-size: 13.5px; font-weight: 700; fill: #57606a; letter-spacing: 0.06em; }
       .box { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
       .ext { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.2; }
       .opt { fill: #ffffff; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 5 4; }
       .wh { fill: #eef6ff; stroke: #54aeff; stroke-width: 1.2; }
       .duck { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.2; }
-      .h { font-size: 14px; font-weight: 700; fill: #1f2328; }
-      .t { font-size: 12px; fill: #57606a; }
-      .code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2328; }
+      .h { font-size: 15.5px; font-weight: 700; fill: #1f2328; }
+      .t { font-size: 13.5px; fill: #57606a; }
+      .code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2328; }
       .line { stroke: #57606a; stroke-width: 1.4; fill: none; }
       .line-duck { stroke: #9a6700; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
       .step { fill: #0969da; }
       .step-t { font-size: 11px; font-weight: 700; fill: #ffffff; }
-      .lbl { font-size: 11px; fill: #57606a; font-style: italic; }
+      .lbl { font-size: 12.5px; fill: #57606a; font-style: italic; }
     </style>
   </defs>
 
@@ -81,7 +81,7 @@
   <rect x="592" y="298" width="328" height="80" rx="8" class="box"/>
   <text x="606" y="322" class="h">intermediate · views</text>
   <text x="606" y="342" class="code">int_touchpoints</text>
-  <text x="726" y="342" class="t">sessions + viewable impressions</text>
+  <text x="726" y="342" class="t" style="font-size:12px">sessions + viewable impressions</text>
   <text x="606" y="362" class="code">int_attribution_window</text>
   <text x="776" y="362" class="t">30-day lookback</text>
   <rect x="592" y="408" width="328" height="98" rx="8" class="box"/>
