@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
+      .panel-title { font-size: 13.5px; font-weight: 700; fill: #57606a; letter-spacing: 0.06em; }
+      .box { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
+      .ext { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.2; }
+      .opt { fill: #ffffff; stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .wh { fill: #eef6ff; stroke: #54aeff; stroke-width: 1.2; }
+      .duck { fill: #fff8c5; stroke: #d4a72c; stroke-width: 1.2; }
+      .h { font-size: 15.5px; font-weight: 700; fill: #1f2328; }
+      .t { font-size: 13.5px; fill: #57606a; }
+      .code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2328; }
+      .line { stroke: #57606a; stroke-width: 1.4; fill: none; }
+      .line-duck { stroke: #9a6700; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
+      .step { fill: #0969da; }
+      .step-t { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .lbl { font-size: 12.5px; fill: #57606a; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="760" rx="14" fill="#ffffff"/>
+
+  <text x="32" y="44" font-size="20" font-weight="700" fill="#1f2328">Multi-touch attribution: architecture</text>
+  <text x="32" y="66" class="t">Deterministic synthetic data · Snowflake + dbt · four rule-based attribution models · DuckDB parity in CI · Tableau</text>
+  <g transform="translate(900,82)">
+    <rect x="0" y="0" width="16" height="12" rx="3" class="box"/><text x="22" y="10" class="t">pipeline code</text>
+    <rect x="112" y="0" width="16" height="12" rx="3" class="ext"/><text x="134" y="10" class="t">external service</text>
+    <rect x="248" y="0" width="16" height="12" rx="3" class="duck"/><text x="270" y="10" class="t">local / CI path (DuckDB)</text>
+  </g>
+
+  <!-- panels -->
+  <rect x="30" y="108" width="250" height="532" rx="10" class="panel"/>
+  <text x="46" y="134" class="panel-title">GENERATE · PYTHON</text>
+  <rect x="308" y="108" width="220" height="532" rx="10" class="panel"/>
+  <text x="324" y="134" class="panel-title">LOAD</text>
+  <rect x="556" y="108" width="400" height="532" rx="10" class="panel"/>
+  <text x="572" y="134" class="panel-title">TRANSFORM · DBT</text>
+  <rect x="984" y="108" width="180" height="532" rx="10" class="panel"/>
+  <text x="1000" y="134" class="panel-title">EXPORT</text>
+  <rect x="1192" y="108" width="178" height="532" rx="10" class="panel"/>
+  <text x="1208" y="134" class="panel-title">SERVE</text>
+
+  <!-- GENERATE -->
+  <rect x="48" y="156" width="214" height="70" rx="8" class="box"/>
+  <text x="62" y="180" class="code">generate_ga4.py</text>
+  <text x="62" y="200" class="t">GA4 export schema</text>
+  <text x="62" y="216" class="t">6,000 users · sessions · events</text>
+  <rect x="48" y="240" width="214" height="54" rx="8" class="box"/>
+  <text x="62" y="264" class="code">generate_campaigns.py</text>
+  <text x="62" y="283" class="t">campaign dimension · flights</text>
+  <rect x="48" y="308" width="214" height="70" rx="8" class="box"/>
+  <text x="62" y="332" class="code">generate_impressions.py</text>
+  <text x="62" y="352" class="t">prospecting + retargeting</text>
+  <text x="62" y="368" class="t">per-publisher viewability</text>
+  <rect x="48" y="414" width="214" height="62" rx="8" class="box"/>
+  <text x="62" y="438" class="h">data/*.csv</text>
+  <text x="62" y="458" class="t">seeded RNG · reproducible</text>
+  
+  
+
+  <!-- LOAD -->
+  <rect x="326" y="400" width="184" height="90" rx="8" class="box"/>
+  <text x="340" y="424" class="code">load_snowflake.py</text>
+  <text x="340" y="444" class="t">DDL · header validation</text>
+  <text x="340" y="460" class="code">PUT + COPY INTO</text>
+  <text x="340" y="476" class="t">row-count reconciliation</text>
+
+  <!-- TRANSFORM -->
+  <rect x="574" y="152" width="364" height="470" rx="10" class="wh"/>
+  <rect x="592" y="166" width="150" height="24" rx="12" class="ext"/>
+  <text x="667" y="182" text-anchor="middle" class="t">Snowflake · dev target</text>
+  <rect x="752" y="166" width="168" height="24" rx="12" class="duck"/>
+  <text x="836" y="182" text-anchor="middle" class="t">DuckDB · local / CI target</text>
+  <rect x="592" y="206" width="328" height="62" rx="8" class="box"/>
+  <text x="606" y="230" class="h">staging · views</text>
+  <text x="606" y="250" class="code">stg_events · stg_impressions · stg_campaigns</text>
+  <rect x="592" y="298" width="328" height="80" rx="8" class="box"/>
+  <text x="606" y="322" class="h">intermediate · views</text>
+  <text x="606" y="342" class="code">int_touchpoints</text>
+  <text x="726" y="342" class="t" style="font-size:12px">sessions + viewable impressions</text>
+  <text x="606" y="362" class="code">int_attribution_window</text>
+  <text x="776" y="362" class="t">30-day lookback</text>
+  <rect x="592" y="408" width="328" height="98" rx="8" class="box"/>
+  <text x="606" y="432" class="h">marts · tables</text>
+  <text x="606" y="452" class="code">fct_attribution</text>
+  <text x="726" y="452" class="t">4 models · touch grain</text>
+  <text x="606" y="470" class="code">fct_conversions · fct_pathways</text>
+  <text x="606" y="488" class="code">agg_channel_attribution</text>
+  <rect x="592" y="530" width="328" height="76" rx="8" class="box"/>
+  <text x="606" y="554" class="h">49 dbt tests</text>
+  <text x="606" y="574" class="t">per-model revenue reconciliation</text>
+  <text x="606" y="591" class="t">grain · completeness · accepted values</text>
+
+  <!-- EXPORT -->
+  <rect x="1002" y="408" width="144" height="98" rx="8" class="box"/>
+  <text x="1016" y="432" class="code">export_marts.py</text>
+  <text x="1016" y="452" class="t">3 reporting marts</text>
+  <text x="1016" y="468" class="code">export/*.csv</text>
+  <text x="1016" y="484" class="t">versioned extract</text>
+
+  <!-- SERVE -->
+  <rect x="1210" y="408" width="142" height="98" rx="8" class="ext"/>
+  <text x="1224" y="432" class="h">Tableau Public</text>
+  <text x="1224" y="452" class="t">last-touch vs</text>
+  <text x="1224" y="468" class="t">position-based,</text>
+  <text x="1224" y="484" class="t">by channel</text>
+
+  <!-- arrows -->
+  <path d="M155,226 L155,236" class="line" marker-end="url(#arrow)"/>
+  <path d="M155,294 L155,304" class="line" marker-end="url(#arrow)"/>
+  <path d="M155,378 L155,410" class="line" marker-end="url(#arrow)"/>
+  <path d="M262,445 L322,445" class="line" marker-end="url(#arrow)"/>
+  <path d="M510,445 L540,445 L540,237 L588,237" class="line" marker-end="url(#arrow)"/>
+  <path d="M262,430 L290,430 L290,146 L836,146 L836,162" class="line-duck" marker-end="url(#arrow)"/>
+  <text x="326" y="168" class="lbl">dbt-duckdb external source</text><text x="326" y="184" class="lbl"><tspan class="code">read_csv(data/*.csv)</tspan></text>
+  <path d="M756,268 L756,294" class="line" marker-end="url(#arrow)"/>
+  <path d="M756,378 L756,404" class="line" marker-end="url(#arrow)"/>
+  <path d="M920,457 L998,457" class="line" marker-end="url(#arrow)"/>
+  <path d="M1146,457 L1206,457" class="line" marker-end="url(#arrow)"/>
+
+  <g>
+    <circle cx="300" cy="445" r="10" class="step"/><text x="300" y="449" text-anchor="middle" class="step-t">1</text>
+    <circle cx="540" cy="340" r="10" class="step"/><text x="540" y="344" text-anchor="middle" class="step-t">2</text>
+    <circle cx="756" cy="283" r="10" class="step"/><text x="756" y="287" text-anchor="middle" class="step-t">3</text>
+    <circle cx="960" cy="457" r="10" class="step"/><text x="960" y="461" text-anchor="middle" class="step-t">4</text>
+    <circle cx="1176" cy="457" r="10" class="step"/><text x="1176" y="461" text-anchor="middle" class="step-t">5</text>
+  </g>
+
+  <!-- CI band -->
+  <rect x="30" y="660" width="1340" height="80" rx="10" class="panel"/>
+  <text x="46" y="686" class="panel-title">CI ON EVERY PULL REQUEST · GITHUB ACTIONS · NO WAREHOUSE CREDENTIALS</text>
+  <g transform="translate(46,700)">
+    <rect x="0" y="0" width="130" height="26" rx="13" class="box"/><text x="65" y="17" text-anchor="middle" class="t">ruff</text>
+    <path d="M130,13 L156,13" class="line" marker-end="url(#arrow)"/>
+    <rect x="160" y="0" width="170" height="26" rx="13" class="box"/><text x="245" y="17" text-anchor="middle" class="t">pytest · generators</text>
+    <path d="M330,13 L356,13" class="line" marker-end="url(#arrow)"/>
+    <rect x="360" y="0" width="150" height="26" rx="13" class="box"/><text x="435" y="17" text-anchor="middle" class="t">generate data</text>
+    <path d="M510,13 L536,13" class="line" marker-end="url(#arrow)"/>
+    <rect x="540" y="0" width="190" height="26" rx="13" class="duck"/><text x="635" y="17" text-anchor="middle" class="t">dbt build · DuckDB</text>
+    <path d="M730,13 L756,13" class="line" marker-end="url(#arrow)"/>
+    <rect x="760" y="0" width="330" height="26" rx="13" class="box"/><text x="925" y="17" text-anchor="middle" class="t">parity check vs Snowflake exports (±$0.01)</text>
+  </g>
+  <text x="1150" y="710" class="t">1 generate · 2 load · 3 transform</text>
+  <text x="1150" y="726" class="t">4 export · 5 publish</text>
+</svg>

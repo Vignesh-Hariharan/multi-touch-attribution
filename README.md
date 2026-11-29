@@ -74,10 +74,9 @@ here is the range, and knowing which assumption produces which end of it.
 
 ## Pipeline
 
-```
-src/generate_*.py ──> data/*.csv ──> Snowflake raw ──> dbt (staging -> intermediate -> marts) ──> export/*.csv ──> Tableau
-                                 └─> DuckDB (CI) ───┘
-```
+<p align="center">
+  <img src="images/architecture.svg" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="100%"/>
+</p>
 
 - **Generators** (`src/`): 6,000 users, 11,379 sessions, 53,871 events, 19,455
   impressions. All randomness comes from one seeded NumPy generator per file, so
@@ -118,7 +117,36 @@ CI runs the generators, `dbt build` against DuckDB, then checks that DuckDB's
 marts match the committed Snowflake exports: revenue within a cent, shares and
 percentages within 0.0002, counts and IDs exactly.
 
+## Design decisions
+
+- **Synthetic, seeded data.** No public dataset joins GA4-style site events to
+  user-level ad impressions. Generating both makes every number reproducible and
+  lets the limits be stated exactly (ads have no causal effect here). The cost is
+  that results describe the method, not a market.
+- **Raw lands as VARCHAR; typing happens in staging.** The loader only copies files
+  and reconciles row counts, so a bad value surfaces in dbt instead of breaking the
+  load, and raw stays a faithful copy of the source.
+- **Two grains, kept apart.** `fct_attribution` is conversion x touchpoint, where
+  revenue repeats on every touch. Revenue KPIs come only from `fct_conversions`,
+  which is one row per purchase, so nothing downstream can double count.
+- **One dbt project, two engines.** The same models run on Snowflake (`dev`) and
+  DuckDB (`local`). CI builds on DuckDB without warehouse credentials and compares
+  the result to the committed Snowflake exports, which catches logic and engine
+  drift on every PR.
+- **Committed CSV extracts.** Tableau Public can't connect to Snowflake. Versioning
+  the three reporting marts keeps the dashboard reproducible and makes any change
+  in the numbers show up in a diff.
+- **Model parameters live in config.** The 30-day lookback and the pathway
+  threshold are dbt vars, and ties at the same second are ordered by
+  `touchpoint_id`, so reruns give the same credit split.
+
+At larger volume: incremental marts on event date, impressions clustered by date
+and user, and a holdout or geo test beside the rule-based models to measure
+incrementality.
+
 ## Running it
+
+Python 3.11. Everything up to the dbt build runs without a Snowflake account.
 
 ```bash
 python -m venv venv && source venv/bin/activate
@@ -135,6 +163,8 @@ Locally, without Snowflake:
 cd dbt/attributions
 dbt deps
 dbt build --profiles-dir . --target local
+cd ../..
+python src/export_marts.py --target local --check   # compares to the committed exports
 ```
 
 On Snowflake (fill in `.env` from `.env.sample` first):
