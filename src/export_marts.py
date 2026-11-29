@@ -24,7 +24,14 @@ MARTS = {
     "agg_channel_attribution": "channel",
     "fct_pathways": "pathway",
 }
-TOLERANCE = 0.01
+TOLERANCE = 0.01  # money: one cent
+RATIO_TOLERANCE = 0.0002  # shares and percentages, exported at 4 decimals
+
+
+def tolerance(col: str) -> float:
+    if col.endswith(("_share", "_pct")) or col.startswith("share_"):
+        return RATIO_TOLERANCE
+    return TOLERANCE
 
 
 def read_local(mart: str) -> pd.DataFrame:
@@ -78,7 +85,9 @@ def compare(fresh: pd.DataFrame, committed: pd.DataFrame, mart: str) -> list:
     for col in fresh.columns:
         a, b = fresh[col], committed[col]
         if pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b):
-            same = np.isclose(a.astype(float), b.astype(float), atol=TOLERANCE, equal_nan=True)
+            same = np.isclose(
+                a.astype(float), b.astype(float), rtol=0, atol=tolerance(col), equal_nan=True
+            )
         else:
             same = (a.astype(str) == b.astype(str)).to_numpy()
         if not same.all():
