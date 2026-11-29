@@ -34,11 +34,13 @@ revenue paid media gets depends entirely on the model:
 | Linear | $13,691 | $24,801 | 36% |
 | First-touch | $20,603 | $17,889 | 54% |
 
-Last-touch gives paid media nothing because a purchase always happens inside a
-site session, and that session's `session_start` is always the last touch before
-checkout. Impressions are view-through: they come before the visit, never between
-the session start and the purchase. That's the structural blind spot of last-touch
-reporting, and it holds here by construction.
+Last-touch gives paid media nothing in this run. Every purchase happens inside a
+site session, and in the seed-42 data no impression landed between a purchase
+session's start and its checkout, so the last touch before each purchase was a site
+visit. The generator doesn't rule that out (retargeting runs until the first
+purchase, so an impression could fall inside that session); it just didn't happen
+here. It's the usual blind spot of last-touch reporting: the visit that ends in a
+purchase nearly always comes after the ad.
 
 Position-based vs last-touch by channel:
 
@@ -56,9 +58,10 @@ Position-based vs last-touch by channel:
 | retargeting_video | $0 | $356 | +$356 |
 | retargeting_native | $0 | $321 | +$321 |
 
-Retargeting stays small under every model. It only serves between a user's first
-visit and first purchase, so it's rarely first and never last, and position-based
-gives middle touches 20% between them.
+Retargeting depends most on the model. It only serves between a user's first visit
+and first purchase, so it's rarely the first touch and usually sits mid-path. It
+gets $528 combined under first-touch and $1,193 under position-based, where middle
+touches share 20%, but $3,187 under linear, which splits credit evenly.
 
 ### What this doesn't show
 
@@ -112,7 +115,8 @@ following a cart add and checkout in the same session, one device per user,
 prospecting before the first visit, and retargeting stopping at the first purchase.
 
 CI runs the generators, `dbt build` against DuckDB, then checks that DuckDB's
-marts match the committed Snowflake exports within a cent.
+marts match the committed Snowflake exports: revenue within a cent, shares and
+percentages within 0.0002, counts and IDs exactly.
 
 ## Running it
 
