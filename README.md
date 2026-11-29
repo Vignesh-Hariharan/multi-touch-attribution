@@ -198,7 +198,6 @@ All four are in [`fct_attribution.sql`](dbt/attributions/models/marts/fct_attrib
 
 - [`ASSUMPTIONS.md`](ASSUMPTIONS.md): generator parameters and their limits
 - [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md): tables and columns
-- [`docs/tableau_build_spec.md`](docs/tableau_build_spec.md): how the dashboard is built from `export/`
 
 ---
 
