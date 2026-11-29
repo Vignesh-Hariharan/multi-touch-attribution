@@ -185,7 +185,7 @@ All four are in [`fct_attribution.sql`](dbt/attributions/models/marts/fct_attrib
 
 | First-touch | Last-touch | Linear | Position-based |
 |:-:|:-:|:-:|:-:|
-| <img src="images/first-touch-attribution.png" width="180"/> | <img src="images/last-touch-attribution.png" width="180"/> | <img src="images/linear-attribution.png" width="180"/> | <img src="images/position-based-attribution.png" width="180"/> |
+| <img src="images/first-touch-attribution.svg" width="180" alt="First-touch: all credit to the first touch"/> | <img src="images/last-touch-attribution.svg" width="180" alt="Last-touch: all credit to the last touch"/> | <img src="images/linear-attribution.svg" width="180" alt="Linear: equal credit to every touch"/> | <img src="images/position-based-attribution.svg" width="180" alt="Position-based: 40% first, 40% last, 20% split across the middle"/> |
 
 - **First-touch:** all credit to the earliest touch in the window.
 - **Last-touch:** all credit to the touch right before the purchase. Impressions
@@ -194,13 +194,10 @@ All four are in [`fct_attribution.sql`](dbt/attributions/models/marts/fct_attrib
 - **Position-based:** 40% first, 40% last, 20% shared by the middle. One touch
   takes everything; two touches split 50/50.
 
-Diagrams adapted from [Roketto's visual guide to attribution models](https://www.helloroketto.com/articles/a-visual-guide-to-marketing-attribution-models).
-
 ## Docs
 
 - [`ASSUMPTIONS.md`](ASSUMPTIONS.md): generator parameters and their limits
 - [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md): tables and columns
-- [`docs/tableau_build_spec.md`](docs/tableau_build_spec.md): how the dashboard is built from `export/`
 
 ---
 
