@@ -119,10 +119,10 @@ percentages within 0.0002, counts and IDs exactly.
 
 ## Design decisions
 
-- **Synthetic, seeded data.** No public dataset joins GA4-style site events to
-  user-level ad impressions. Generating both makes every number reproducible and
-  lets the limits be stated exactly (ads have no causal effect here). The cost is
-  that results describe the method, not a market.
+- **Synthetic, seeded data.** Generating consistent user-level site and ad
+  histories from a fixed seed makes every number reproducible and lets the limits
+  be stated exactly (ads have no causal effect here). The cost is that results
+  describe the method, not a market.
 - **Raw lands as VARCHAR; typing happens in staging.** The loader only copies files
   and reconciles row counts, so a bad value surfaces in dbt instead of breaking the
   load, and raw stays a faithful copy of the source.
