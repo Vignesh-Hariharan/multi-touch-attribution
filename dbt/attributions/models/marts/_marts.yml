@@ -9,16 +9,18 @@ models:
       columns here, never conversion_revenue; revenue KPIs come from fct_conversions.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - conversion_id
-            - touchpoint_id
+          arguments:
+            combination_of_columns:
+              - conversion_id
+              - touchpoint_id
     columns:
       - name: conversion_id
         tests:
           - not_null
           - relationships:
-              to: ref('fct_conversions')
-              field: conversion_id
+              arguments:
+                to: ref('fct_conversions')
+                field: conversion_id
       - name: touchpoint_id
         tests:
           - not_null
@@ -42,7 +44,8 @@ models:
         tests:
           - not_null
           - dbt_utils.accepted_range:
-              min_value: 1
+              arguments:
+                min_value: 1
       - name: pathway
         tests:
           - not_null
@@ -59,7 +62,8 @@ models:
       - name: channel_group
         tests:
           - accepted_values:
-              values: ['Paid media', 'Site visit']
+              arguments:
+                values: ['Paid media', 'Site visit']
 
   - name: fct_pathways
     description: >
