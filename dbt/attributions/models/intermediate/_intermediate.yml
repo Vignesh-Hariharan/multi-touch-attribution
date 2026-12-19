@@ -19,22 +19,24 @@ models:
       - name: channel
         tests:
           - accepted_values:
-              values:
-                - direct
-                - google_organic
-                - social_facebook
-                - referral
-                - email
-                - prospecting_display
-                - prospecting_video
-                - prospecting_native
-                - retargeting_display
-                - retargeting_video
-                - retargeting_native
+              arguments:
+                values:
+                  - direct
+                  - google_organic
+                  - social_facebook
+                  - referral
+                  - email
+                  - prospecting_display
+                  - prospecting_video
+                  - prospecting_native
+                  - retargeting_display
+                  - retargeting_video
+                  - retargeting_native
       - name: touchpoint_type
         tests:
           - accepted_values:
-              values: [session, impression]
+              arguments:
+                values: [session, impression]
 
   - name: int_attribution_window
     description: >
@@ -44,13 +46,15 @@ models:
       touchpoint_id.
     tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - conversion_id
-            - touchpoint_id
+          arguments:
+            combination_of_columns:
+              - conversion_id
+              - touchpoint_id
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - conversion_id
-            - touchpoint_position
+          arguments:
+            combination_of_columns:
+              - conversion_id
+              - touchpoint_position
     columns:
       - name: conversion_id
         tests:

@@ -5,7 +5,8 @@ models:
     description: Typed GA4 events with a channel derived from source / medium.
     tests:
       - dbt_utils.expression_is_true:
-          expression: "NOT is_conversion OR (transaction_id IS NOT NULL AND revenue > 0)"
+          arguments:
+            expression: "NOT is_conversion OR (transaction_id IS NOT NULL AND revenue > 0)"
     columns:
       - name: event_timestamp
         tests:
@@ -13,7 +14,8 @@ models:
       - name: event_name
         tests:
           - accepted_values:
-              values: [session_start, page_view, scroll, add_to_cart, begin_checkout, purchase]
+              arguments:
+                values: [session_start, page_view, scroll, add_to_cart, begin_checkout, purchase]
       - name: user_pseudo_id
         tests:
           - not_null
@@ -23,7 +25,8 @@ models:
       - name: channel
         tests:
           - accepted_values:
-              values: [direct, google_organic, social_facebook, referral, email]
+              arguments:
+                values: [direct, google_organic, social_facebook, referral, email]
       - name: transaction_id
         tests:
           - unique
@@ -44,8 +47,9 @@ models:
       - name: campaign_id
         tests:
           - relationships:
-              to: ref('stg_campaigns')
-              field: campaign_id
+              arguments:
+                to: ref('stg_campaigns')
+                field: campaign_id
       - name: is_viewable
         tests:
           - not_null
@@ -60,7 +64,8 @@ models:
       - name: campaign_type
         tests:
           - accepted_values:
-              values: [prospecting, retargeting]
+              arguments:
+                values: [prospecting, retargeting]
       - name: start_date
         tests:
           - not_null
