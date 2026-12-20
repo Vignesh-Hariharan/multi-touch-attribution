@@ -11,7 +11,7 @@ Scores the same purchases under four attribution models (first-touch, last-touch
 linear, position-based) to show how much the choice of rule moves credit between
 paid media and site channels. Python generates GA4-style events and programmatic
 ad impressions, loads them into Snowflake, and dbt builds and tests the marts that
-feed a Tableau Public dashboard.
+feed a Tableau Public dashboard. The [case study](https://vignesh-hariharan.github.io/projects/attribution/) is a shorter read.
 
 <p align="center">
   <a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link">
